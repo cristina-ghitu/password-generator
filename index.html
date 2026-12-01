@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="generator.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Password Generator</h1>
+    <form id="generator" novalidate>
+      <label for="length">Password length (12–64)</label>
+      <input id="length" name="length" type="number" min="12" max="64" step="1" value="16" required>
+
+      <fieldset>
+        <legend>Character groups (select at least two)</legend>
+        <label><input type="checkbox" name="group" value="uppercase" checked> Uppercase letters</label>
+        <label><input type="checkbox" name="group" value="lowercase" checked> Lowercase letters</label>
+        <label><input type="checkbox" name="group" value="digits" checked> Digits</label>
+        <label><input type="checkbox" name="group" value="symbols" checked> Symbols</label>
+      </fieldset>
+
+      <button type="submit">Generate Password</button>
+      <p id="feedback" role="alert"></p>
+      <label for="password">Generated password</label>
+      <output id="password" dir="ltr"></output>
+    </form>
+  </main>
+</body>
+</html>

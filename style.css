@@ -1,0 +1,71 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fcf5e9;
+  color: #38262d;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 34rem;
+  margin: 3rem auto;
+  padding: clamp(1rem, 5vw, 2rem);
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+input, button {
+  font: inherit;
+}
+
+input[type="number"] {
+  width: 7rem;
+  padding: 0.4rem;
+}
+
+fieldset, output {
+  min-width: 0;
+  border: 1px solid #a47783;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+fieldset label {
+  display: block;
+}
+
+input[type="checkbox"] {
+  accent-color: #88465d;
+}
+
+button {
+  justify-self: start;
+  border: 1px solid #88465d;
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  background: #e9bdc8;
+  color: inherit;
+  cursor: pointer;
+}
+
+#feedback {
+  margin: 0;
+  color: #8a2345;
+}
+
+#feedback:empty {
+  margin-top: -1rem;
+}
+
+output {
+  min-height: 3rem;
+  background: #fffaf3;
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
