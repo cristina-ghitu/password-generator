@@ -39,8 +39,9 @@ form.addEventListener('submit', event => {
   passwordOutput.value = '';
   feedback.textContent = '';
 
-  const length = lengthInput.valueAsNumber;
-  if (!Number.isInteger(length) || length < 12 || length > 64) {
+  const lengthText = lengthInput.value.trim();
+  const length = Number(lengthText);
+  if (!/^\d+$/.test(lengthText) || length < 12 || length > 64) {
     feedback.textContent = 'Enter a whole number from 12 through 64.';
     return;
   }

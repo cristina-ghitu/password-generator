@@ -24,7 +24,7 @@ input, button {
   font: inherit;
 }
 
-input[type="number"] {
+#length {
   width: 7rem;
   padding: 0.4rem;
 }
