@@ -9,6 +9,9 @@ const form = document.querySelector('#generator');
 const lengthInput = document.querySelector('#length');
 const passwordOutput = document.querySelector('#password');
 const feedback = document.querySelector('#feedback');
+const copyButton = document.querySelector('#copy');
+const copyStatus = document.querySelector('#copy-status');
+let copyRequest = 0;
 
 function generatePassword(length, groups) {
   const alphabet = groups.join('');
@@ -38,6 +41,9 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   passwordOutput.value = '';
   feedback.textContent = '';
+  copyButton.disabled = true;
+  copyStatus.textContent = '';
+  copyRequest++;
 
   const lengthText = lengthInput.value.trim();
   const length = Number(lengthText);
@@ -53,4 +59,25 @@ form.addEventListener('submit', event => {
   }
 
   passwordOutput.value = generatePassword(length, groups);
+  copyButton.disabled = false;
+});
+
+copyButton.addEventListener('click', async () => {
+  const password = passwordOutput.value;
+  if (!password) return;
+
+  const request = ++copyRequest;
+  copyStatus.textContent = '';
+  let message;
+  try {
+    await navigator.clipboard.writeText(password);
+    message = 'Password copied to the clipboard.';
+  } catch {
+    message = 'Could not copy the password. Try again.';
+  }
+
+  // Only the latest copy attempt for the current result can update feedback.
+  if (request === copyRequest) {
+    copyStatus.textContent = message;
+  }
 });

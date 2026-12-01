@@ -63,6 +63,19 @@ button {
   margin-top: -1rem;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+#copy-status {
+  margin: 0;
+}
+
+#copy-status:empty {
+  margin-top: -1rem;
+}
+
 output {
   min-height: 3rem;
   background: #fffaf3;
